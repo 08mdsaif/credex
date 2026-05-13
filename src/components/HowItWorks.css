@@ -1,0 +1,30 @@
+.hiw { background: var(--bg-2); }
+.hiw__header { text-align: center; margin-bottom: 56px; }
+.hiw__header .badge { margin-bottom: 16px; }
+.hiw__title { font-size: clamp(1.8rem, 4vw, 2.8rem); margin: 12px 0 8px; }
+.hiw__sub { color: var(--text-3); font-size: 15px; }
+.hiw__steps {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; position: relative;
+}
+.hiw__step {
+  position: relative; padding: 32px 24px;
+  display: flex; flex-direction: column; gap: 12px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.hiw__step:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+.hiw__step-num {
+  font-family: 'Outfit', sans-serif; font-size: 11px; font-weight: 900;
+  color: var(--accent); letter-spacing: 0.1em; text-transform: uppercase;
+}
+.hiw__step-icon { font-size: 32px; }
+.hiw__step-title { font-size: 16px; font-weight: 700; }
+.hiw__step-desc { font-size: 14px; color: var(--text-2); line-height: 1.7; }
+.hiw__connector {
+  position: absolute; right: -14px; top: 44px;
+  font-size: 20px; color: var(--accent); z-index: 1; font-weight: 700;
+}
+@media (max-width: 900px) {
+  .hiw__steps { grid-template-columns: 1fr 1fr; }
+  .hiw__connector { display: none; }
+}
+@media (max-width: 600px) { .hiw__steps { grid-template-columns: 1fr; } }

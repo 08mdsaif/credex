@@ -1,0 +1,22 @@
+.tm__header { text-align: center; margin-bottom: 48px; }
+.tm__header .badge { margin-bottom: 14px; }
+.tm__title { font-size: clamp(1.8rem,4vw,2.8rem); margin: 10px 0 8px; }
+.tm__sub { color: var(--text-3); font-size: 14px; }
+.tm__grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+.tm__card { display: flex; flex-direction: column; gap: 16px; transition: transform 0.2s, box-shadow 0.2s; }
+.tm__card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+.tm__saving {
+  display: inline-block; padding: 4px 12px;
+  background: var(--green-glow); color: var(--green);
+  border-radius: 999px; font-size: 12px; font-weight: 700; width: fit-content;
+}
+.tm__quote { font-size: 14px; line-height: 1.8; color: var(--text-2); font-style: normal; flex: 1; }
+.tm__author { display: flex; align-items: center; gap: 12px; }
+.tm__avatar {
+  width: 38px; height: 38px; border-radius: 50%;
+  background: var(--gradient); display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700; color: #fff; flex-shrink: 0;
+}
+.tm__name { font-size: 13px; font-weight: 600; }
+.tm__company { font-size: 12px; color: var(--text-3); }
+@media (max-width: 900px) { .tm__grid { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; } }

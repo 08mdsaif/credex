@@ -1,0 +1,75 @@
+.form-header { text-align: center; margin-bottom: 40px; }
+
+/* Meta row */
+.sf-meta { margin-bottom: 32px; }
+.sf-meta__row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+/* Tools section */
+.sf-tools { margin-bottom: 32px; }
+.sf-tools__hint {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 13px; color: var(--text-3); margin-bottom: 16px;
+}
+.sf-tools__hint span { color: var(--green); font-weight: 700; }
+.sf-tools__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 16px;
+}
+
+/* Tool card */
+.sf-tool-card {
+  cursor: pointer;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+  user-select: none;
+}
+.sf-tool-card:hover { border-color: var(--border-2); }
+.sf-tool-card--active {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--surface) 90%, var(--accent) 10%);
+  cursor: default;
+}
+.sf-tool-card__header {
+  display: flex; align-items: center; justify-content: space-between;
+}
+.sf-tool-card__identity { display: flex; align-items: center; gap: 10px; }
+.sf-tool-card__icon { font-size: 22px; }
+.sf-tool-card__name { font-weight: 600; font-size: 15px; }
+
+/* Toggle switch */
+.sf-toggle { position: relative; cursor: pointer; }
+.sf-toggle input { position: absolute; opacity: 0; width: 0; height: 0; }
+.sf-toggle__track {
+  display: block; width: 40px; height: 22px;
+  background: var(--bg-3); border-radius: 999px;
+  transition: background 0.2s;
+  position: relative;
+}
+.sf-toggle input:checked + .sf-toggle__track { background: var(--accent); }
+.sf-toggle__thumb {
+  position: absolute; top: 3px; left: 3px;
+  width: 16px; height: 16px; border-radius: 50%;
+  background: #fff; transition: transform 0.2s;
+}
+.sf-toggle input:checked + .sf-toggle__track .sf-toggle__thumb { transform: translateX(18px); }
+.sf-toggle input:focus-visible + .sf-toggle__track {
+  outline: 2px solid var(--accent); outline-offset: 2px;
+}
+
+/* Tool fields */
+.sf-tool-card__fields { margin-top: 20px; display: flex; flex-direction: column; gap: 14px; animation: fadeIn 0.25s ease; }
+.sf-fields-row { display: flex; gap: 12px; }
+.sf-auto-label { color: var(--text-3); font-weight: 400; font-size: 11px; margin-left: 4px; }
+.sf-price-hint { font-size: 12px; color: var(--text-3); margin-top: 4px; }
+
+/* Submit */
+.sf-submit { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.sf-submit__hint { color: var(--text-3); font-size: 13px; }
+.sf-submit__note { color: var(--text-3); font-size: 12px; }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+@media (max-width: 640px) {
+  .sf-meta__row { grid-template-columns: 1fr; }
+  .sf-tools__grid { grid-template-columns: 1fr; }
+  .sf-fields-row { flex-direction: column; }
+}

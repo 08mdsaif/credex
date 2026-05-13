@@ -1,0 +1,6 @@
+.lc-form h4 { margin-bottom: 6px; }
+.lc-sub { font-size: 13px; color: var(--text-2); margin-bottom: 16px; }
+.lc-optional-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.lc-error { color: var(--red); font-size: 13px; margin-bottom: 4px; }
+.lc-privacy { font-size: 11px; color: var(--text-3); text-align: center; margin-top: 8px; }
+@media (max-width: 400px) { .lc-optional-row { grid-template-columns: 1fr; } }
