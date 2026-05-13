@@ -23,29 +23,19 @@ export default function App() {
   const [formState, setFormState] = usePersistedState('ai_audit_form_v2', null);
 
   // App state
-  const [view, setView] = useState('home'); // 'home' | 'results'
-  const [audit, setAudit] = useState(null);
-  const [shareId, setShareId] = useState('');
-  const [loading, setLoading] = useState(false);
+  // Load shared audit from URL on initial render (computed in initializers, not effects)
+  const sharedMatch = window.location.pathname.match(/^\/audit\/([a-z0-9]+)$/);
+  const sharedAuditData = (() => {
+    if (!sharedMatch) return null;
+    const stored = sessionStorage.getItem(`audit_${sharedMatch[1]}`);
+    if (!stored) return null;
+    try { return JSON.parse(stored); } catch { return null; /* ignore malformed data */ }
+  })();
 
-  // Check for shared audit URL on load
-  useEffect(() => {
-    const path = window.location.pathname;
-    const match = path.match(/^\/audit\/([a-z0-9]+)$/);
-    if (match) {
-      // Load shared audit — in production, fetch from Supabase
-      // For now, redirect to form
-      const stored = sessionStorage.getItem(`audit_${match[1]}`);
-      if (stored) {
-        try {
-          const parsed = JSON.parse(stored);
-          setAudit(parsed);
-          setShareId(match[1]);
-          setView('results');
-        } catch { /* fall through to home */ }
-      }
-    }
-  }, []);
+  const [view, setView] = useState(sharedAuditData ? 'results' : 'home');
+  const [audit, setAudit] = useState(sharedAuditData);
+  const [shareId, setShareId] = useState(sharedMatch?.[1] || '');
+  const [loading, setLoading] = useState(false);
 
   const handleSubmit = async (formData) => {
     setLoading(true);
@@ -56,7 +46,7 @@ export default function App() {
       result.shareId = id;
 
       // Save to sessionStorage for share URL
-      try { sessionStorage.setItem(`audit_${id}`, JSON.stringify(result)); } catch {}
+      try { sessionStorage.setItem(`audit_${id}`, JSON.stringify(result)); } catch { /* ignore quota errors */ }
 
       // Save to Supabase (non-blocking)
       saveAudit(result, id).catch(() => {});

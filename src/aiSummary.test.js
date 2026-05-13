@@ -1,4 +1,4 @@
-import { describe, it, expect, vi } from 'vitest';
+import { describe, it, expect } from 'vitest';
 
 // We test the fallback summary logic which is deterministic and doesn't need API keys.
 // The generateAISummary function uses import.meta.env which works under Vitest.

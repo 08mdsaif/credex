@@ -157,7 +157,7 @@ function auditCursor(entry) {
 }
 
 function auditGithubCopilot(entry) {
-  const { plan, seats, monthlySpend } = entry;
+  const { plan, seats } = entry;
   const findings = [];
   let potentialSavings = 0;
 
@@ -363,7 +363,7 @@ function auditGemini(entry) {
 }
 
 function auditWindsurf(entry) {
-  const { plan, seats, monthlySpend } = entry;
+  const { plan, seats } = entry;
   const findings = [];
   let potentialSavings = 0;
 

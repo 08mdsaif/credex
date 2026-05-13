@@ -99,11 +99,11 @@ describe('runAudit — ChatGPT Pro downgrade', () => {
 // ─── Test 6: TOOLS data structure integrity ───
 describe('TOOLS constant', () => {
   it('should have valid plans with numeric prices for every tool', () => {
-    for (const [key, tool] of Object.entries(TOOLS)) {
+    for (const tool of Object.values(TOOLS)) {
       expect(tool.name).toBeDefined();
       expect(tool.icon).toBeDefined();
       expect(typeof tool.plans).toBe('object');
-      for (const [planKey, plan] of Object.entries(tool.plans)) {
+      for (const plan of Object.values(tool.plans)) {
         expect(typeof plan.price).toBe('number');
         expect(plan.label).toBeDefined();
       }

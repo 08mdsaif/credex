@@ -78,7 +78,7 @@ export default function AuditResults({ audit, shareId, onReset }) {
 
   useEffect(() => {
     let cancelled = false;
-    setSummaryLoading(true);
+    // summaryLoading is initialized to true, no need to set it again here
     generateAISummary(audit).then(text => {
       if (!cancelled) { setAiSummary(text); setSummaryLoading(false); }
     });
